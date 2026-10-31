@@ -159,6 +159,12 @@ class ProductsStatus extends HTMLElement {
                     iconHtml = `<span class="ps-icon not-installed"><i class="fa-solid fa-plus"></i></span>`;
                     statusText = `<a class="ps-link" href="${installHref}" data-spa-href="${installHref}">Install <span class="ps-slug">${item.slug}</span>${item.type ? ` ${type}` : ''}</a>`;
                     break;
+                case 'no_package': {
+                    const bundleHref = `https://getgrav.org/premium/${slug}`;
+                    iconHtml = `<span class="ps-icon not-installed"><i class="fa-solid fa-box-open"></i></span>`;
+                    statusText = `<span class="ps-slug">${item.slug}</span> is a bundle, so install the products it includes. <a class="ps-link" href="${bundleHref}" target="_blank" rel="noopener">See what's in it</a>`;
+                    break;
+                }
                 default:
                     iconHtml = `<span class="ps-icon unknown"><i class="fa-solid fa-exclamation"></i></span>`;
                     statusText = `<span class="ps-slug">${item.slug}</span> — unknown status`;
