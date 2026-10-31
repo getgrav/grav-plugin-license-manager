@@ -310,20 +310,26 @@ class LicenseApiController extends AbstractApiController
                 // offers a plugin install for licensed themes such as Helios
                 // (issue #8).
                 $type = null;
+                $looked_up = false;
                 try {
                     if ($gpm->getRepositoryTheme($slug)) {
                         $type = 'theme';
                     } elseif ($gpm->getRepositoryPlugin($slug)) {
                         $type = 'plugin';
                     }
+                    // An empty repository means GPM couldn't fetch it.
+                    $looked_up = !empty($gpm->getRepositoryPlugins());
                 } catch (\Throwable) {
                     // GPM unreachable or cache not writable, leave type null.
                 }
 
+                // GPM answered and has no package by this name: a bundle
+                // licence such as site-toolbox, which covers several
+                // products, so there is nothing to install under its slug.
                 $statuses[] = [
                     'slug' => $slug,
                     'type' => $type,
-                    'status' => 'not_installed',
+                    'status' => $looked_up && $type === null ? 'no_package' : 'not_installed',
                 ];
             }
         }

@@ -1,3 +1,9 @@
+# v2.0.7
+## 10/30/2026
+
+1. [](#bugfix)
+    * A bundle licence such as `site-toolbox` no longer offers an install that finds nothing. Admin2's Licenses page says it's a bundle and links to the list of products it includes [#9](https://github.com/getgrav/grav-plugin-license-manager/issues/9)
+
 # v2.0.6
 ## 10/17/2026
 
